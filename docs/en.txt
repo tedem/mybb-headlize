@@ -1,0 +1,81 @@
+HEADLIZE FOR MYBB
+=================
+
+Headlize converts thread and post subjects to APA-style title case before
+they are saved, so every title on your forum looks the same.
+
+  1. Requirements
+  2. Installing
+  3. Updating
+  4. Uninstalling
+  5. Settings
+  6. Keeping a word as written
+
+
+1. REQUIREMENTS
+---------------
+
+- MyBB 1.8 or 1.9
+- PHP 8.2 or newer, with the "mbstring" extension
+
+
+2. INSTALLING
+-------------
+
+1. Upload everything inside the "upload" folder to the folder where MyBB
+   is installed (the one with index.php and global.php), keeping the
+   folder structure.
+
+2. In the Admin CP, go to Configuration -> Plugins and click "Install &
+   Activate" next to Headlize.
+
+
+3. UPDATING
+-----------
+
+1. Upload the new files over the old ones.
+
+2. In Configuration -> Plugins, deactivate Headlize and activate it again.
+   This adds new settings and keeps the values you chose.
+
+
+4. UNINSTALLING
+---------------
+
+1. In Configuration -> Plugins, click "Uninstall" next to Headlize.
+
+2. Delete inc/plugins/headlize.php, the inc/plugins/headlize folder and
+   inc/languages/*/admin/headlize.lang.php.
+
+Titles that were already saved stay as they are.
+
+
+5. SETTINGS
+-----------
+
+Configuration -> Settings -> Headlize:
+
+- Enabled: switches the plugin on and off.
+- Reply subjects: converts the subjects of replies too. Thread titles are
+  always converted.
+- Small words: words that stay lower case inside a title, such as "and",
+  "the", "ve" or "için".
+- Exceptions: words that keep the form they are written in, such as
+  "MyBB", "jQuery" or "PHP".
+- Turkish casing: "i" becomes "İ" and "I" becomes "ı". "Automatic" uses it
+  when the board's default language is Turkish.
+
+
+6. KEEPING A WORD AS WRITTEN
+---------------------------
+
+Write a word between two underscores to keep it as it is:
+
+  this title was created as a test for the mybb __headlize__ plugin
+
+is saved as
+
+  This Title Was Created as a Test for the MyBB headlize Plugin
+
+Words with capitals inside them (iPhone, NASA), links, e-mail addresses
+and domains are kept as written too.

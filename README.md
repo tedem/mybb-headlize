@@ -1,91 +1,78 @@
-<p align="center">
-    <a href="https://github.com/tedem/mybb-headlize">
-        <img src="https://i.imgur.com/wIZXJBn.png"
-            width="200" height="200" alt="Headlize for MyBB">
-    </a>
-</p>
-
 # Headlize for MyBB
 
-**Headlize** is a MyBB plugin that automatically converts and saves thread titles into **APA-style title case**.
-This ensures consistent, professional-looking thread titles throughout your forum.
+![Headlize for MyBB: thread titles are saved in APA-style title case](.github/assets/banner.jpg)
 
-APA-style [Title Case Capitalization](https://apastyle.apa.org/style-grammar-guidelines/capitalization/title-case) is a widely used style in academic and professional writing, making it ideal for forum discussions.
+Headlize converts thread and post subjects to [APA-style title case](https://apastyle.apa.org/style-grammar-guidelines/capitalization/title-case) before they are saved, so every title on your forum looks the same.
 
-## Compatibility
+## Details
 
-Please refer to the table below for compatibility information:
-
-| Plugin Version  | Supported MyBB Versions | PHP Version Required         |
-|-----------------|-------------------------|------------------------------|
-| 1.1.0           | 1.8.x.                  | >= 7.4                       |
-| 2.0.0 and later | 1.8.x and 1.9.x         | >= 8.2                       |
+- **Version:** 3.0.0
+- **MyBB Version:** 1.8 and 1.9
+- **PHP Version:** 8.2 or newer, with the `mbstring` extension
+- **Languages:** English and Turkish.
 
 ## Features
 
-- Converts thread titles to APA-style title case automatically.
-- Ignores words enclosed between double underscores (`__word__`) to preserve specific terms.
-- Saves the formatted title directly in the MyBB database.
-- Supports acronyms, technical terms, and common exceptions to ensure correct capitalization (e.g., `API`, `PHP`, `MyBB`).
+- Converts new threads, replies, edits and quick edits, before MyBB saves them.
+- Small words (`a`, `and`, `the`, `ve`, `için` …) stay lower case, except as the first or last word or after a colon.
+- Exceptions keep the form they are written in: `MyBB`, `jQuery`, `PHP`, `Node.js` …
+- Words with capitals inside them (`iPhone`, `NASA`), links, e-mail addresses and domains are kept as written. A title written all in capitals is converted.
+- Words between two underscores (`__word__`) are kept as written, without the underscores.
+- Both parts of hyphenated words are capitalized (`Self-Report`), and dots at the end of a title are removed.
+- Turkish casing (`i` → `İ`, `I` → `ı`), automatic when the board's language is Turkish.
+- Settings in ACP -> Configuration -> Settings -> Headlize: switch it on and off, include reply subjects, edit the small words and exceptions, choose Turkish casing.
 
----
-
-## How It Works
-
-The plugin processes thread titles in a few steps to ensure APA-style title case while preserving special terms.
-
-### Step 1: User enters a title
-
-Example user input:
+## Example
 
 ```text
 this title was created as a test for the mybb __headlize__ plugin
 ```
 
-### Step 2: Headlize applies title case
-
-- Converts major words to APA-style title case.
-- Preserves words from the exceptions list (acronyms, technical terms, frameworks, etc.).
-- Leaves words wrapped in double underscores (`__`) unchanged.
-
-### Step 3: Result saved to the database
-
-Formatted title saved in the database:
+is saved as
 
 ```text
 This Title Was Created as a Test for the MyBB headlize Plugin
 ```
 
-> [!Note]
-> MyBB is preserved as defined in the exceptions list, and `__headlize__` remains lowercase because it was wrapped in double underscores.
+## Compatibility
 
-## Install
+| Plugin Version  | Supported MyBB Versions | PHP Version Required |
+|-----------------|-------------------------|----------------------|
+| 1.1.0           | 1.8.x                   | >= 7.4               |
+| 2.0.0 - 2.0.1   | 1.8.x and 1.9.x         | >= 8.2               |
+| 3.0.0 and later | 1.8.x and 1.9.x         | >= 8.2               |
 
-1. Download the plugin from [Github](https://github.com/tedem/mybb-headlize/releases).
-2. Upload the files in the "Upload" folder to the root directory of your forum with SCP (`scp` command.) or FTP (FileZilla, CuteFTP, etc.).
-3. Install and activate the plugin named Headlize from the Admin CP → Configuration → (From left.) Plugins page.
+## Installation
 
-## Uninstall
+In short: upload the contents of `upload/` to the forum root, then install and activate Headlize in ACP -> Configuration -> Plugins.
 
-1. Uninstall the plugin named Headlize from the Admin CP → Configuration → (From left.) Plugins page.
+The full guide, with updating and uninstalling, is in `docs/` in English (`en.txt`) and Turkish (`tr.txt`).
 
-## Update
+## Development
 
-1. First, perform the "Uninstall" section, then perform the "Install" (with new files) section.
+```bash
+composer install
+composer check   # rector and php-cs-fixer, dry run
+composer lint    # fix the code style
+```
 
-## Usage
+The plugin's code lives in `upload/inc/plugins/headlize/`:
 
-Once the plugin is installed and activated, it will automatically format thread titles to APA-style title case whenever a new thread is created or an existing thread title is edited.
-
-### Ignoring
-
-Words written between two underscores (`__`) are ignored, such as `__headlize__`.
-
-Enjoy!
+```
+headlize.php                  entry point: plugin info, requirements, install hooks
+headlize/bootstrap.php        autoloader for the tedem\Headlize namespace
+headlize/config/hooks.php     the MyBB hooks the plugin listens to
+headlize/config/settings.php  the settings, read while installing or activating
+headlize/src/                 classes (Hook, Installer, Support)
+```
 
 ## Versioning
 
 I use [SemVer](https://semver.org/) for versioning.
+
+## Authors
+
+- **Medet Erdal** - _Initial work_ - [tedem](https://github.com/tedem)
 
 ## License
 

@@ -1,13 +1,45 @@
 {
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "tedem/mybb-headlize",
+    "type": "project",
+    "license": "MIT",
+    "description": "Converts thread titles to APA-style title case in MyBB.",
+    "keywords": [
+        "mybb",
+        "plugin",
+        "mybb-plugin",
+        "title-case",
+        "apa",
+        "mybb-headlize"
+    ],
     "require": {
-        "php": ">=8.2"
-    },
-    "scripts": {
-        "fixer": "php-cs-fixer fix --verbose --allow-risky=yes",
-        "rector": "rector"
+        "php": "^8.2"
     },
     "require-dev": {
-        "rector/rector": "^2.0",
-        "friendsofphp/php-cs-fixer": "^3.89"
-    }
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "rector/rector": "^2.9"
+    },
+    "scripts": {
+        "lint": [
+            "php-cs-fixer fix"
+        ],
+        "lint:check": [
+            "php-cs-fixer fix --dry-run --diff"
+        ],
+        "rector": [
+            "rector process"
+        ],
+        "rector:check": [
+            "rector process --dry-run"
+        ],
+        "check": [
+            "@rector:check",
+            "@lint:check"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
 }

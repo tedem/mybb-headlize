@@ -1,0 +1,83 @@
+MYBB İÇİN HEADLIZE
+==================
+
+Headlize, konu ve mesaj başlıklarını kaydedilmeden önce APA tarzı başlık
+düzenine çevirir; böylece forumunuzdaki tüm başlıklar aynı görünür.
+
+  1. Gereksinimler
+  2. Kurulum
+  3. Güncelleme
+  4. Kaldırma
+  5. Ayarlar
+  6. Bir kelimeyi olduğu gibi bırakmak
+
+
+1. GEREKSİNİMLER
+----------------
+
+- MyBB 1.8 veya 1.9
+- PHP 8.2 veya daha yeni, "mbstring" eklentisiyle
+
+
+2. KURULUM
+----------
+
+1. "upload" klasörünün içindeki her şeyi, klasör yapısını koruyarak
+   MyBB'nin kurulu olduğu klasöre (index.php ve global.php'nin olduğu
+   klasör) yükleyin.
+
+2. Yönetim panelinde Yapılandırma -> Eklentiler sayfasına gidin ve
+   Headlize'ın yanındaki "Kur ve Etkinleştir" bağlantısına tıklayın.
+
+
+3. GÜNCELLEME
+-------------
+
+1. Yeni dosyaları eskilerinin üzerine yükleyin.
+
+2. Yapılandırma -> Eklentiler sayfasında Headlize'ı devre dışı bırakıp
+   yeniden etkinleştirin. Bu, yeni ayarları ekler ve seçtiğiniz değerleri
+   korur.
+
+
+4. KALDIRMA
+-----------
+
+1. Yapılandırma -> Eklentiler sayfasında Headlize'ın yanındaki "Kaldır"
+   bağlantısına tıklayın.
+
+2. inc/plugins/headlize.php dosyasını, inc/plugins/headlize klasörünü ve
+   inc/languages/*/admin/headlize.lang.php dosyalarını silin.
+
+Daha önce kaydedilmiş başlıklar olduğu gibi kalır.
+
+
+5. AYARLAR
+----------
+
+Yapılandırma -> Ayarlar -> Headlize:
+
+- Etkin: eklentiyi açar ve kapatır.
+- Cevap başlıkları: cevapların başlıklarını da çevirir. Konu başlıkları
+  her zaman çevrilir.
+- Küçük kelimeler: başlık içinde küçük harfle kalan kelimeler, örneğin
+  "ve", "için", "and" veya "the".
+- İstisnalar: yazıldıkları biçimde kalan kelimeler, örneğin "MyBB",
+  "jQuery" veya "PHP".
+- Türkçe büyük/küçük harf: "i" harfi "İ", "I" harfi "ı" olur. "Otomatik",
+  forumun varsayılan dili Türkçe olduğunda kullanır.
+
+
+6. BİR KELİMEYİ OLDUĞU GİBİ BIRAKMAK
+------------------------------------
+
+Bir kelimeyi olduğu gibi bırakmak için iki alt çizgi arasına yazın:
+
+  bu başlık mybb __headlize__ eklentisini denemek için yazıldı
+
+şöyle kaydedilir:
+
+  Bu Başlık MyBB headlize Eklentisini Denemek için Yazıldı
+
+İçinde büyük harf olan kelimeler (iPhone, NASA), bağlantılar, e-posta
+adresleri ve alan adları da yazıldığı gibi kalır.
