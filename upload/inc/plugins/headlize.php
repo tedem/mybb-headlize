@@ -25,7 +25,7 @@ if (! \defined('IN_MYBB')) {
 \define('TEDEM_HEADLIZE_AUTHOR', 'tedem');
 \define('TEDEM_HEADLIZE_ID', 'headlize');
 \define('TEDEM_HEADLIZE_NAME', 'Headlize');
-\define('TEDEM_HEADLIZE_VERSION', '2.0.1');
+\define('TEDEM_HEADLIZE_VERSION', '3.0.0');
 \define('TEDEM_HEADLIZE_SEP', DIRECTORY_SEPARATOR);
 \define('TEDEM_HEADLIZE_DIR', __DIR__ . TEDEM_HEADLIZE_SEP . TEDEM_HEADLIZE_ID);
 \define('TEDEM_HEADLIZE_PHP_MIN_VERSION', '8.2');

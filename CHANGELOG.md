@@ -5,6 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.0] - 2026-12-11
+
+### Added
+
+- Adds settings in ACP -> Configuration -> Settings -> Headlize: switch the plugin on and off, include reply subjects, edit the small words and exceptions, and choose Turkish casing.
+- Turkish casing: `i` becomes `İ` and `I` becomes `ı`, automatically when the board's default language is Turkish.
+- The first word after a colon, a dash or the end of a sentence is capitalized, and both parts of hyphenated words are capitalized (`Self-Report`).
+- Words with capitals inside them (`iPhone`, `NASA`), links, e-mail addresses and domains are kept as written; a title written all in capitals is still converted.
+- Punctuation around a word (quotes, brackets, commas) no longer stops it from being converted or matched as an exception.
+- Adds English and Turkish language files.
+- Adds installation guides in `docs/`.
+
+### Changed
+
+- The plugin was rebuilt in the structure of Relator for MyBB: the files are in `upload/`, and the code is split into classes under `inc/plugins/headlize/src` with an autoloader, hooks in `config/hooks.php` and settings in `config/settings.php`.
+- Subjects are converted while the post is validated (`datahandler_post_validate_thread`, `datahandler_post_validate_post`) instead of after MyBB prepared them for the database.
+- A server that cannot run the plugin (old PHP, no `mbstring` extension, missing files) no longer stops the forum: titles are saved as written and the Admin CP says why.
+- Spaces in a row are collapsed into one.
+- The "Close donation" link is handled on the plugins page instead of while building the plugin's description.
+- **Upgrading:** upload the contents of `upload/` over the old files, then deactivate and activate the plugin once to add the settings.
+
+### Fixed
+
+- Titles with a quote or a backslash were escaped twice, so `it's` was saved as `it\'s`.
+- Words starting with a non-ASCII letter (`çok`, `öğrenme`) were not capitalized.
+
 ## [2.0.1] - 2025-12-16
 
 ### Changed
