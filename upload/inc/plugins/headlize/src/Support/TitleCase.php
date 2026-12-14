@@ -102,12 +102,6 @@ final readonly class TitleCase
 
         [, $before, $core, $after] = $match;
 
-        $marked = $this->unmark($core);
-
-        if ($marked !== null) {
-            return $before . $marked . $after;
-        }
-
         $exception = $this->exceptions[$this->fold($core)] ?? null;
 
         if ($exception !== null) {
@@ -173,11 +167,16 @@ final readonly class TitleCase
     }
 
     /**
-     * The word without its "__" markers, or null when it is not marked.
+     * The word without its "__" markers, or null when it is not marked. Punctuation
+     * around the markers stays: "(__word__)," becomes "(word),".
      */
     private function unmark(string $word): ?string
     {
-        return preg_match('/^__(.+)__$/us', $word, $match) === 1 ? $match[1] : null;
+        if (preg_match('/^([^\p{L}\p{N}_]*)__(.+?)__([^\p{L}\p{N}_]*)$/us', $word, $match) !== 1) {
+            return null;
+        }
+
+        return $match[1] . $match[2] . $match[3];
     }
 
     /**
