@@ -6,7 +6,7 @@ Headlize converts thread and post subjects to [APA-style title case](https://apa
 
 ## Details
 
-- **Version:** 3.0.0
+- **Version:** 3.0.1
 - **MyBB Version:** 1.8 and 1.9
 - **PHP Version:** 8.2 or newer, with the `mbstring` extension
 - **Languages:** English and Turkish.
