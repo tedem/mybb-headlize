@@ -1,6 +1,6 @@
 # Headlize for MyBB
 
-![Headlize for MyBB: thread titles are saved in APA-style title case](.github/assets/banner.jpg)
+![Headlize. Saves the thread titles of your MyBB forum in title case. A white capital T beside a faded lowercase t on an indigo disc, with the label "title → Title".](.github/assets/social-preview.png)
 
 Headlize converts thread and post subjects to [APA-style title case](https://apastyle.apa.org/style-grammar-guidelines/capitalization/title-case) before they are saved, so every title on your forum looks the same.
 

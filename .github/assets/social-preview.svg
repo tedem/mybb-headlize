@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="disc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d6af8"/><stop offset="1" stop-color="#1a1650"/></linearGradient>
+    <linearGradient id="rim" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".45" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity=".14"/></linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <clipPath id="under"><rect x="798.0" y="412" width="300" height="76" rx="38.0"/></clipPath>
+  </defs>
+  <rect width="1280" height="640" fill="#000"/>
+  <g id="link">
+    <circle cx="948" cy="320" r="236" fill="url(#disc)"/>
+    <text x="1036" y="396" font-size="300" font-weight="700" text-anchor="middle" fill="#a5b4fc" fill-opacity=".55" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">t</text>
+    <text x="904" y="396" font-size="300" font-weight="700" text-anchor="middle" fill="#fff" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">T</text>
+    <circle cx="948" cy="320" r="234.5" fill="none" stroke="url(#rim)" stroke-width="3"/>
+  </g>
+  <rect x="798.0" y="424" width="300" height="76" rx="38.0" fill="#000" opacity=".45" filter="url(#soft)"/>
+  <g clip-path="url(#under)"><use href="#link" filter="url(#soft)"/><rect x="798.0" y="412" width="300" height="76" fill="#0d0a33" opacity=".62"/></g>
+  <rect x="799.0" y="413" width="298" height="74" rx="37.0" fill="url(#chip)" stroke="url(#rim)" stroke-width="2"/>
+  <text x="948" y="462.0" font-size="34" text-anchor="middle" xml:space="preserve" font-family="Inter, 'Helvetica Neue', Arial, sans-serif"><tspan font-weight="500" fill="#c7d2fe">title</tspan><tspan font-weight="500" fill="#fff" fill-opacity=".7">  →  </tspan><tspan font-weight="600" fill="#fff">Title</tspan></text>
+  <text x="86" y="322" font-size="140" font-weight="600" letter-spacing="-5" fill="#fff" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Headlize</text>
+  <text x="96" y="392" font-size="36" font-weight="500" letter-spacing="-.6" fill="#a1a1a6" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Saves the thread titles of your</text>
+  <text x="96" y="440" font-size="36" font-weight="500" letter-spacing="-.6" fill="#a1a1a6" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">MyBB forum in title case.</text>
+</svg>
