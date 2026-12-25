@@ -8,8 +8,8 @@ $l['headlize_description'] = 'Converts thread and post subjects to <a href="http
 
 // Messages
 $l['headlize_php_version_invalid'] = 'Headlize needs PHP {2} or newer; this server runs PHP {1}. Titles are saved as written until PHP is updated.';
-$l['headlize_mbstring_missing'] = 'Headlize needs the PHP <code>mbstring</code> extension, which is not enabled on this server.';
-$l['headlize_directory_not_found'] = '{1} plugin files directory (<code>{2}</code>) was not found. Upload every file in the "upload" folder.';
+$l['headlize_mbstring_missing'] = 'Headlize needs the PHP <code>mbstring</code> extension, which isn\'t enabled on this server.';
+$l['headlize_directory_not_found'] = '{1} plugin files directory (<code>{2}</code>) wasn\'t found. Upload every file in the "upload" folder.';
 
 // Donation
 $l['headlize_donation'] = '<b>Donation:</b> Support new plugins and themes via {1} or {2}';
@@ -27,10 +27,10 @@ $l['headlize_setting_replies_title'] = 'Reply subjects';
 $l['headlize_setting_replies_description'] = 'Convert the subjects of replies too. Thread titles are always converted.';
 
 $l['headlize_setting_small_words_title'] = 'Small words';
-$l['headlize_setting_small_words_description'] = 'Separated by spaces or new lines. These words stay lower case, unless they are the first or last word of the title or follow a colon.';
+$l['headlize_setting_small_words_description'] = 'Separated by spaces or new lines. These words stay lowercase, unless they are the first or last word of the title or follow a colon.';
 
 $l['headlize_setting_exceptions_title'] = 'Exceptions';
-$l['headlize_setting_exceptions_description'] = 'Separated by spaces or new lines. These words keep the form they are written in here, such as <code>MyBB</code>, <code>jQuery</code> or <code>PHP</code>.';
+$l['headlize_setting_exceptions_description'] = 'Separated by spaces or new lines. These words keep the form they are written in here, such as <code>MyBB</code>, <code>jQuery</code>, or <code>PHP</code>.';
 
 $l['headlize_setting_turkish_title'] = 'Turkish casing';
 $l['headlize_setting_turkish_description'] = 'Capitalize <code>i</code> as <code>İ</code> and lower <code>I</code> as <code>ı</code>. "Automatic" uses it when the board\'s default language is Turkish.';
