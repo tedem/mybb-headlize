@@ -9,7 +9,7 @@ declare(strict_types=1);
  * saved.
  *
  * This file must stay parseable on old PHP versions, so that an unsupported
- * server shows a message in the Admin CP instead of a parse error: keep the
+ * server shows a message in the Admin CP instead of a parse error: Keep the
  * PHP 8 syntax in the classes it loads.
  *
  * @author Medet "tedem" Erdal
@@ -31,13 +31,13 @@ if (! \defined('IN_MYBB')) {
 \define('TEDEM_HEADLIZE_PHP_MIN_VERSION', '8.2');
 
 // The plugin is only loaded when the server can run it. A failed check never
-// stops the forum: titles are saved as written and the Admin CP says why.
+// stops the forum: Titles are saved as written, and the Admin CP says why.
 if (headlize_requirements_error() === null) {
     require_once TEDEM_HEADLIZE_DIR . TEDEM_HEADLIZE_SEP . 'bootstrap.php';
 }
 
 /**
- * Why the plugin cannot run on this server, or null when it can.
+ * Why the plugin can't run on this server, or null when it can.
  */
 function headlize_requirements_error(): ?string
 {
@@ -107,7 +107,7 @@ function headlize_info(): array
 }
 
 /**
- * Stop an install or activation that cannot work, with the reason.
+ * Stop an install or activation that can't work, with the reason.
  */
 function headlize_require_support(): void
 {

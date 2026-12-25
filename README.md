@@ -7,20 +7,20 @@ Headlize converts thread and post subjects to [APA-style title case](https://apa
 ## Details
 
 - **Version:** 3.0.1
-- **MyBB Version:** 1.8 and 1.9
-- **PHP Version:** 8.2 or newer, with the `mbstring` extension
-- **Languages:** English and Turkish.
+- **MyBB version:** 1.8 and 1.9
+- **PHP version:** 8.2 or newer, with the `mbstring` extension
+- **Languages:** English and Turkish
 
 ## Features
 
-- Converts new threads, replies, edits and quick edits, before MyBB saves them.
-- Small words (`a`, `and`, `the`, `ve`, `için` …) stay lower case, except as the first or last word or after a colon.
-- Exceptions keep the form they are written in: `MyBB`, `jQuery`, `PHP`, `Node.js` …
-- Words with capitals inside them (`iPhone`, `NASA`), links, e-mail addresses and domains are kept as written. A title written all in capitals is converted.
+- Converts new threads, replies, edits, and quick edits before MyBB saves them.
+- Small words, such as `a`, `and`, `the`, `ve`, and `için`, stay lowercase, except as the first or last word or after a colon.
+- Exceptions keep the form they are written in, such as `MyBB`, `jQuery`, `PHP`, and `Node.js`.
+- Words with capitals inside them (`iPhone`, `NASA`), links, email addresses, and domains are kept as written. A title written all in capitals is converted.
 - Words between two underscores (`__word__`) are kept as written, without the underscores.
 - Both parts of hyphenated words are capitalized (`Self-Report`), and dots at the end of a title are removed.
-- Turkish casing (`i` → `İ`, `I` → `ı`), automatic when the board's language is Turkish.
-- Settings in ACP -> Configuration -> Settings -> Headlize: switch it on and off, include reply subjects, edit the small words and exceptions, choose Turkish casing.
+- Supports Turkish casing (`i` → `İ`, `I` → `ı`), and turns it on by itself when the board's language is Turkish.
+- Has settings in the Admin CP, under **Configuration -> Settings -> Headlize**. There you switch it on and off, include reply subjects, edit the small words and exceptions, and choose Turkish casing.
 
 ## Example
 
@@ -36,7 +36,7 @@ This Title Was Created as a Test for the MyBB headlize Plugin
 
 ## Compatibility
 
-| Plugin Version  | Supported MyBB Versions | PHP Version Required |
+| Plugin version  | Supported MyBB versions | PHP version required |
 |-----------------|-------------------------|----------------------|
 | 1.1.0           | 1.8.x                   | >= 7.4               |
 | 2.0.0 - 2.0.1   | 1.8.x and 1.9.x         | >= 8.2               |
@@ -44,7 +44,7 @@ This Title Was Created as a Test for the MyBB headlize Plugin
 
 ## Installation
 
-In short: upload the contents of `upload/` to the forum root, then install and activate Headlize in ACP -> Configuration -> Plugins.
+In short: Upload the contents of `upload/` to the forum root, then install and activate Headlize in the Admin CP, under **Configuration -> Plugins**.
 
 The full guide, with updating and uninstalling, is in `docs/` in English (`en.txt`) and Turkish (`tr.txt`).
 
@@ -56,7 +56,7 @@ npm install
 npm run prepare  # installs the Git hooks
 ```
 
-Commit messages, the Git hooks, the PHP tools and the release steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
+The Git hooks, the PHP tools, commit messages, and the release steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Versioning
 

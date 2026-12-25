@@ -62,7 +62,7 @@ final class Subjects
     }
 
     /**
-     * One converter per request: the settings do not change while a page is built.
+     * One converter per request: The settings don't change while a page is built.
      */
     private static function titleCase(): TitleCase
     {

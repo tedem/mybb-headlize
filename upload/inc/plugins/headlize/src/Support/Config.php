@@ -15,7 +15,7 @@ final class Config
 {
     /**
      * The values used until the settings exist, for boards that uploaded the
-     * new files but have not activated the plugin again yet. Also the values
+     * new files but haven't activated the plugin again yet. Also the values
      * the settings are created with.
      */
     public const DEFAULTS = [
@@ -51,7 +51,7 @@ final class Config
     }
 
     /**
-     * A setting split into words (by spaces, new lines or commas), as written and without duplicates.
+     * A setting split into words (by spaces, new lines, or commas), as written and without duplicates.
      *
      * @return list<string>
      */

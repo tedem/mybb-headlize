@@ -57,8 +57,8 @@ Daha önce kaydedilmiş başlıklar olduğu gibi kalır.
 
 Yapılandırma -> Ayarlar -> Headlize:
 
-- Etkin: eklentiyi açar ve kapatır.
-- Cevap başlıkları: cevapların başlıklarını da çevirir. Konu başlıkları
+- Etkin: Eklentiyi açar ve kapatır.
+- Cevap başlıkları: Cevapların başlıklarını da çevirir. Konu başlıkları
   her zaman çevrilir.
 - Küçük kelimeler: başlık içinde küçük harfle kalan kelimeler, örneğin
   "ve", "için", "and" veya "the".

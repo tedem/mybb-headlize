@@ -13,6 +13,6 @@ if (\defined('IN_ADMINCP')) {
 }
 
 // Subjects are converted once validated and before the post handler escapes
-// them: new threads, replies, edits, quick edits and drafts.
+// them: new threads, replies, edits, quick edits, and drafts.
 $plugins->add_hook('datahandler_post_validate_thread', [Subjects::class, 'thread']);
 $plugins->add_hook('datahandler_post_validate_post', [Subjects::class, 'post']);

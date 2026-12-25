@@ -7,7 +7,7 @@ namespace tedem\Headlize\Installer;
 use tedem\Headlize\Support\PluginState;
 
 /**
- * Install, uninstall and activate, called from headlize.php.
+ * Install, uninstall, and activate, called from headlize.php.
  */
 final class Installer
 {

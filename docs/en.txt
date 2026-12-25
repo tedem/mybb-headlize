@@ -44,7 +44,7 @@ they are saved, so every title on your forum looks the same.
 
 1. In Configuration -> Plugins, click "Uninstall" next to Headlize.
 
-2. Delete inc/plugins/headlize.php, the inc/plugins/headlize folder and
+2. Delete inc/plugins/headlize.php, the inc/plugins/headlize folder, and
    inc/languages/*/admin/headlize.lang.php.
 
 Titles that were already saved stay as they are.
@@ -58,10 +58,10 @@ Configuration -> Settings -> Headlize:
 - Enabled: switches the plugin on and off.
 - Reply subjects: converts the subjects of replies too. Thread titles are
   always converted.
-- Small words: words that stay lower case inside a title, such as "and",
-  "the", "ve" or "için".
+- Small words: words that stay lowercase inside a title, such as "and",
+  "the", "ve", or "için".
 - Exceptions: words that keep the form they are written in, such as
-  "MyBB", "jQuery" or "PHP".
+  "MyBB", "jQuery", or "PHP".
 - Turkish casing: "i" becomes "İ" and "I" becomes "ı". "Automatic" uses it
   when the board's default language is Turkish.
 
@@ -77,5 +77,5 @@ is saved as
 
   This Title Was Created as a Test for the MyBB headlize Plugin
 
-Words with capitals inside them (iPhone, NASA), links, e-mail addresses
+Words with capitals inside them (iPhone, NASA), links, email addresses,
 and domains are kept as written too.

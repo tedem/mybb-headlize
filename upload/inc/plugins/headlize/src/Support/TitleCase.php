@@ -12,16 +12,16 @@ use const PREG_SPLIT_NO_EMPTY;
 /**
  * Converts a title to APA-style title case.
  *
- * - The first and last words, and the first word after a colon, a dash or the
+ * - The first and last words, and the first word after a colon, a dash, or the
  *   end of a sentence, are always capitalized.
- * - Small words (articles, short conjunctions and prepositions) stay lower case.
+ * - Small words (articles, short conjunctions, and prepositions) stay lowercase.
  * - Both parts of a hyphenated word are capitalized ("Self-Report").
  * - Exceptions keep the form they are written in ("MyBB", "jQuery").
  * - Words with capitals inside them ("iPhone", "NASA") are kept as written,
  *   unless the whole title is written in capitals.
  * - Words between double underscores ("__word__") are kept as written,
  *   without the underscores.
- * - Links, e-mail addresses and domains are kept as written.
+ * - Links, email addresses, and domains are kept as written.
  * - Dots at the end of the title are removed.
  */
 final readonly class TitleCase
@@ -33,7 +33,7 @@ final readonly class TitleCase
     private array $exceptions;
 
     /**
-     * @param list<string> $smallWords words that stay lower case inside a title
+     * @param list<string> $smallWords words that stay lowercase inside a title
      * @param list<string> $exceptions words that keep the form they are written in
      * @param bool         $turkish    whether "i" and "ı" follow Turkish casing (i ↔ İ, ı ↔ I)
      */
@@ -59,7 +59,7 @@ final readonly class TitleCase
     {
         $words = preg_split('/\s+/u', trim($title), -1, PREG_SPLIT_NO_EMPTY);
 
-        // Invalid UTF-8, or nothing but spaces: leave the title as it is.
+        // Invalid UTF-8, or nothing but spaces: Leave the title as it is.
         if ($words === false || $words === []) {
             return $title;
         }
@@ -108,7 +108,7 @@ final readonly class TitleCase
             return $before . $exception . $after;
         }
 
-        // Links, e-mail addresses and domains ("example.com").
+        // Links, email addresses, and domains ("example.com").
         if (preg_match('~://|@|\.\p{L}~u', $core) === 1) {
             return $word;
         }
@@ -167,7 +167,7 @@ final readonly class TitleCase
     }
 
     /**
-     * The word without its "__" markers, or null when it is not marked. Punctuation
+     * The word without its "__" markers, or null when it isn't marked. Punctuation
      * around the markers stays: "(__word__)," becomes "(word),".
      */
     private function unmark(string $word): ?string
@@ -188,7 +188,7 @@ final readonly class TitleCase
     }
 
     /**
-     * Whether the title is written in capitals: no lower-case letters, and more than one word.
+     * Whether the title is written in capitals: no lowercase letters, and more than one word.
      *
      * @param list<string> $words
      */
